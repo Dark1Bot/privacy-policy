@@ -51,7 +51,7 @@
 <body>
   <main>
     <header>
-      <p class="muted">Terakhir diperbarui: 20 Oktober 2026</p>
+      <p class="muted">Terakhir diperbarui: 9 November 2026</p>
       <h1>Kebijakan Privasi</h1>
       <p>
         Kebijakan ini menjelaskan cara aplikasi Android <strong>C.O.A.G.S</strong>
@@ -92,6 +92,10 @@
             <td>Identitas akun, verifikasi informan, dan keperluan penarikan saldo bila Anda menjadi informan.</td>
           </tr>
           <tr>
+            <td>Nomor WhatsApp</td>
+            <td>Wajib diisi saat mengajukan verifikasi pengguna. Tanpa nomor WhatsApp yang valid, pengajuan verifikasi tidak dapat dikirim. Dipakai untuk memverifikasi identitas, menghubungi Anda terkait status verifikasi, serta mencegah penipuan dan penyalahgunaan.</td>
+          </tr>
+          <tr>
             <td>Lokasi perangkat</td>
             <td>Menampilkan peta SPBU, mengukur jarak, dan menyusun rekomendasi rute saat fitur tersebut aktif.</td>
           </tr>
@@ -121,6 +125,16 @@
         Aplikasi tidak meminta data ini untuk dijual. Data hanya dipakai untuk menjalankan fitur
         yang Anda pilih, menjaga keamanan akun, dan menampilkan informasi SPBU.
       </p>
+      <h3>Nomor WhatsApp untuk verifikasi pengguna</h3>
+      <p>
+        Jika Anda mengajukan verifikasi pengguna, Anda wajib memberikan nomor WhatsApp.
+        Pengajuan tanpa nomor WhatsApp akan ditolak. Nomor tersebut hanya diakses oleh admin
+        C.O.A.G.S untuk keperluan verifikasi dan pencegahan penyalahgunaan, tidak dijual atau
+        dibagikan kepada pihak ketiga, dan tidak ditampilkan secara publik. Nomor disimpan di
+        Google Firebase (Cloud Firestore) dan dikirim dengan enkripsi saat transit (SSL/TLS).
+        Data disimpan selama akun masih aktif atau selama masih diperlukan untuk proses
+        verifikasi. Anda dapat meminta penghapusan melalui email kontak di bagian akhir kebijakan ini.
+      </p>
     </section>
 
     <section>
@@ -129,6 +143,7 @@
         <li>Menyediakan peta SPBU, status BBM, antrean, dan rekomendasi rute.</li>
         <li>Membuat, mengamankan, dan memulihkan akun pengguna.</li>
         <li>Memverifikasi pendaftaran informan dan meninjau laporan.</li>
+        <li>Memverifikasi identitas pengguna yang mengajukan verifikasi pengguna, termasuk menghubungi melalui WhatsApp dan mencegah penipuan atau penyalahgunaan.</li>
         <li>Menghitung poin, referral, dan penarikan saldo informan bila fitur itu dipakai.</li>
         <li>Menampilkan iklan melalui Google AdMob pada fitur yang memakainya.</li>
         <li>Menjawab pertanyaan asisten BBM bila Anda memilih memakai fitur tersebut.</li>
@@ -141,7 +156,7 @@
       <h3>Firebase</h3>
       <p>
         C.O.A.G.S memakai Firebase Authentication, Cloud Firestore, dan Firebase Storage dari Google.
-        Email, nomor handphone, profil, laporan, serta berkas foto yang Anda unggah diproses dan
+        Email, nomor handphone, nomor WhatsApp, profil, laporan, serta berkas foto yang Anda unggah diproses dan
         disimpan pada infrastruktur Firebase sesuai konfigurasi proyek.
       </p>
       <h3>Google AdMob</h3>
@@ -161,14 +176,16 @@
       <h2>5. Pasal Keamanan Data</h2>
       <h3>Perlindungan dan enkripsi data</h3>
       <p>
-        Seluruh data sensitif pengguna, seperti kredensial masuk, lokasi live, dan informasi akun,
-        dikirimkan menggunakan protokol enkripsi aman (SSL/TLS) dan disimpan dalam infrastruktur
-        cloud terenkripsi (Firebase Authentication dan Firestore).
+        Seluruh data sensitif pengguna, seperti kredensial masuk, lokasi live, nomor WhatsApp untuk
+        verifikasi, dan informasi akun, dikirimkan menggunakan protokol enkripsi aman (SSL/TLS) dan
+        disimpan dalam infrastruktur cloud terenkripsi (Firebase Authentication dan Firestore).
       </p>
       <h3>Akses dan pembatasan data</h3>
       <p>
         Data lokasi pengguna hanya diakses saat fitur peta atau rekomendasi rute aktif dan tidak
-        diperjualbelikan kepada pihak ketiga.
+        diperjualbelikan kepada pihak ketiga. Nomor WhatsApp yang dikumpulkan untuk verifikasi
+        pengguna hanya diakses oleh admin C.O.A.G.S, tidak dibagikan kepada pihak ketiga, dan tidak
+        ditampilkan secara publik.
       </p>
       <h3>Unggahan media (foto situasi SPBU)</h3>
       <p>
@@ -202,7 +219,8 @@
       <h3>Hak penghapusan akun dan data</h3>
       <p>
         Pengguna berhak mengajukan permohonan penghapusan akun beserta seluruh riwayat data laporan
-        dan lokasi yang tersimpan di server C.O.A.G.S kapan saja.
+        dan lokasi yang tersimpan di server C.O.A.G.S kapan saja, termasuk nomor WhatsApp yang
+        dikumpulkan untuk verifikasi pengguna.
       </p>
       <h3>Hak mengatur izin perangkat</h3>
       <p>
@@ -213,7 +231,8 @@
       <h3>Hak penolakan dan pemilihan fitur</h3>
       <p>
         Pengguna berhak memilih untuk tidak berpartisipasi dalam program referral, program informan
-        SPBU, atau fitur respons otomatis AI Gemini.
+        SPBU, atau fitur respons otomatis AI Gemini. Pengajuan verifikasi pengguna tetap mewajibkan
+        nomor WhatsApp; jika Anda tidak ingin memberikannya, jangan mengajukan verifikasi tersebut.
       </p>
       <p>
         Untuk memakai hak akses, pembetulan, atau penghapusan, kirim permintaan ke
@@ -226,11 +245,12 @@
     <section>
       <h2>7. Penyimpanan Data</h2>
       <p>
-        Data akun disimpan selama akun masih aktif. Foto verifikasi, laporan antrean, dan riwayat
-        yang terkait disimpan selama masih diperlukan untuk menjalankan layanan, meninjau laporan,
-        atau memenuhi kewajiban hukum. Setelah penghapusan akun disetujui, data pribadi yang dapat
-        dihapus akan dihapus atau dianonimkan dari sistem C.O.A.G.S, kecuali salinan yang wajib
-        dipertahankan oleh hukum atau cadangan teknis yang tertimpa sesuai siklus pencadangan.
+        Data akun disimpan selama akun masih aktif. Nomor WhatsApp untuk verifikasi pengguna, foto
+        verifikasi, laporan antrean, dan riwayat yang terkait disimpan selama masih diperlukan untuk
+        menjalankan layanan, meninjau laporan, menyelesaikan verifikasi, atau memenuhi kewajiban
+        hukum. Setelah penghapusan akun disetujui, data pribadi yang dapat dihapus akan dihapus atau
+        dianonimkan dari sistem C.O.A.G.S, kecuali salinan yang wajib dipertahankan oleh hukum atau
+        cadangan teknis yang tertimpa sesuai siklus pencadangan.
       </p>
     </section>
 
